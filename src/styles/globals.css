@@ -1,0 +1,368 @@
+@import "tailwindcss";
+
+@theme inline {
+  --background: 222 36% 7%;
+  --foreground: 180 100% 96%;
+  --card: 222 36% 9%;
+  --card-foreground: 180 100% 96%;
+  --popover: 222 36% 9%;
+  --popover-foreground: 180 100% 96%;
+  --primary: 187 100% 50%;
+  --primary-foreground: 222 36% 7%;
+  --secondary: 262 83% 65%;
+  --secondary-foreground: 0 0% 100%;
+  --muted: 222 36% 14%;
+  --muted-foreground: 215 20% 65%;
+  --accent: 327 73% 60%;
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 222 36% 18%;
+  --input: 222 36% 14%;
+  --ring: 187 100% 50%;
+  --radius: 0.5rem;
+  --font-sans: var(--font-grotesk), system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, monospace;
+}
+
+body {
+  background: #0b0f19;
+  color: #e5f7ff;
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-grotesk), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.font-mono {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+@media (pointer: fine) {
+  .cursor-dot,
+  .cursor-ring {
+    display: block;
+  }
+}
+
+@media (pointer: coarse) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+}
+
+/* CYBERPUNK CURSOR */
+.cursor-dot {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #00f5ff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  box-shadow: 0 0 12px #00f5ff, 0 0 24px #00f5ff;
+  transition: transform 0.06s linear;
+}
+
+.cursor-ring {
+  position: fixed;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #00f5ff;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  box-shadow: 0 0 18px rgba(0, 245, 255, 0.4), inset 0 0 10px rgba(0, 245, 255, 0.2);
+  transition:
+    transform 0.16s ease-out,
+    width 0.18s ease,
+    height 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.cursor-ring.hovered {
+  width: 56px;
+  height: 56px;
+  border-color: #ec4899;
+  box-shadow: 0 0 30px rgba(236, 72, 153, 0.7);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.cyber-grid {
+  background-image:
+    linear-gradient(rgba(0, 245, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 245, 255, 0.07) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.scanlines::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 245, 255, 0.025) 0px,
+    rgba(0, 245, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes scanmove {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100vh);
+  }
+}
+
+.scanbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: linear-gradient(180deg, transparent, rgba(0, 245, 255, 0.08), transparent);
+  animation: scanmove 8s linear infinite;
+  pointer-events: none;
+}
+
+.animated-gradient {
+  background:
+    radial-gradient(ellipse at top left, rgba(139, 92, 246, 0.25), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(0, 245, 255, 0.18), transparent 50%),
+    radial-gradient(ellipse at center, rgba(236, 72, 153, 0.12), transparent 60%),
+    #0b0f19;
+}
+
+.glow-cyan-box {
+  box-shadow: 0 0 20px rgba(0, 245, 255, 0.3), 0 0 40px rgba(0, 245, 255, 0.15);
+}
+
+.glow-purple-box {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4), 0 0 40px rgba(139, 92, 246, 0.2);
+}
+
+.glow-pink-box {
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.4), 0 0 40px rgba(236, 72, 153, 0.2);
+}
+
+.glass {
+  background: rgba(11, 15, 25, 0.5);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(0, 245, 255, 0.12);
+}
+
+.glass-strong {
+  background: rgba(13, 18, 30, 0.78);
+  backdrop-filter: blur(28px) saturate(180%);
+  border: 1px solid rgba(0, 245, 255, 0.18);
+}
+
+.neon-text {
+  background: linear-gradient(135deg, #00f5ff 0%, #8b5cf6 50%, #ec4899 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 10px rgba(0, 245, 255, 0.4)) drop-shadow(0 0 20px rgba(139, 92, 246, 0.3));
+}
+
+@keyframes glitch-1 {
+  0%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    transform: translate(0);
+  }
+  20% {
+    clip-path: inset(20% 0 60% 0);
+    transform: translate(-2px, 2px);
+  }
+  40% {
+    clip-path: inset(50% 0 20% 0);
+    transform: translate(2px, -1px);
+  }
+  60% {
+    clip-path: inset(70% 0 10% 0);
+    transform: translate(-1px, 1px);
+  }
+  80% {
+    clip-path: inset(10% 0 70% 0);
+    transform: translate(1px, -2px);
+  }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+
+.glitch::before {
+  color: #ec4899;
+  animation: glitch-1 3.5s infinite linear alternate-reverse;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.glitch::after {
+  color: #00f5ff;
+  animation: glitch-1 2.4s infinite linear alternate-reverse;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+}
+
+.neon-border {
+  position: relative;
+  background:
+    linear-gradient(#0d1220, #0d1220) padding-box,
+    linear-gradient(135deg, rgba(0, 245, 255, 0.5), rgba(139, 92, 246, 0.5), rgba(236, 72, 153, 0.5))
+      border-box;
+  border: 1px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.neon-border:hover {
+  background:
+    linear-gradient(#0d1220, #0d1220) padding-box,
+    linear-gradient(135deg, #00f5ff, #8b5cf6, #ec4899) border-box;
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.25), 0 0 60px rgba(139, 92, 246, 0.15);
+}
+
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) translateX(30px);
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00f5ff, #8b5cf6, #ec4899);
+  border-radius: 10px;
+}
+
+::selection {
+  background: rgba(0, 245, 255, 0.35);
+  color: #fff;
+}
+
+@media (pointer: fine) {
+  a,
+  button,
+  [role="button"] {
+    cursor: none;
+  }
+}
+
+.terminal-window {
+  background: rgba(8, 11, 20, 0.92);
+  border: 1px solid rgba(0, 245, 255, 0.25);
+  border-radius: 8px;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  box-shadow: 0 0 30px rgba(0, 245, 255, 0.1), inset 0 0 30px rgba(139, 92, 246, 0.04);
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.blink {
+  animation: blink 1.05s steps(2) infinite;
+}
+
+.shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(0, 245, 255, 0.18), transparent);
+  transition: left 0.6s ease;
+}
+
+.shine:hover::after {
+  left: 150%;
+}
+
+@keyframes matrix-fall {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
+
+.matrix-col {
+  position: absolute;
+  top: 0;
+  color: #00f5ff;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 12px;
+  writing-mode: vertical-rl;
+  text-shadow: 0 0 8px #00f5ff;
+  animation: matrix-fall linear infinite;
+  pointer-events: none;
+  opacity: 0.25;
+}
