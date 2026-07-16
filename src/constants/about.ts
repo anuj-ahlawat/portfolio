@@ -18,7 +18,7 @@ export const ABOUT_CARDS: AboutCard[] = [
   {
     icon: Shield,
     title: "Cyber Practitioner",
-    desc: "100+ TryHackMe labs · CEH certified",
+    desc: "200+ TryHackMe labs · CEH certified",
     color: "pink",
   },
   {
@@ -31,11 +31,11 @@ export const ABOUT_CARDS: AboutCard[] = [
 
 export const ABOUT_INTERESTS = [
   "offensive_security",
-  "siem",
-  "ml_security",
-  "cloud",
+  "defensive_security",
+  "ai_security",
+  "cloud_security",
+  "full_stack_development",
   "devsecops",
-  "open_source",
 ];
 
 export const ABOUT_COLOR_MAP: Record<AboutCard["color"], string> = {
