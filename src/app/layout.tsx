@@ -31,13 +31,13 @@ export const metadata: Metadata = {
     "AWS",
   ],
   openGraph: {
-    title: "Anuj Ahlawat // Cybersecurity Engineer & Full Stack Developer",
+    title: "Anuj Ahlawat ",
     description: "Building secure, scalable, and intelligent digital experiences.",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Anuj Ahlawat // Cybersecurity Engineer & Full Stack Developer",
+    title: "Anuj Ahlawat ",
     description: "Building secure, scalable, and intelligent digital experiences.",
   },
 };
