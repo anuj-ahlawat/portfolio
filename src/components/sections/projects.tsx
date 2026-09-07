@@ -1,25 +1,78 @@
+"use client";
+
+import { AnimatePresence, motion } from "framer-motion";
+import { useState } from "react";
+
 import { ProjectCard } from "@/components/cards/project-card";
 import { SectionHeader } from "@/components/common/section-header";
 import { PROJECTS } from "@/constants/projects";
+import type { ProjectCategory } from "@/types";
+
+const FILTERS: Array<"All" | ProjectCategory> = ["All", "Cybersecurity", "AI/ML", "Full Stack", "Cloud", "SIEM"];
 
 export function Projects() {
+  const [active, setActive] = useState<(typeof FILTERS)[number]>("All");
+  const visible = active === "All" ? PROJECTS : PROJECTS.filter((project) => project.categories.includes(active));
+
   return (
-    <section id="projects" className="relative py-24 px-4">
-      <div className="mx-auto max-w-6xl">
+    <section id="projects" className="relative py-28 px-4 overflow-hidden">
+      <div className="absolute inset-0 cyber-grid opacity-15" />
+      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-64 w-[600px] rounded-full bg-[#8B5CF6]/10 blur-[120px]" />
+      <div className="relative mx-auto max-w-6xl">
         <SectionHeader
           tag="PROJECTS.DIR"
-          title={
-            <>
-              &gt; <span className="neon-text">featured builds</span>
-            </>
-          }
-          sub="Selected projects spanning AI security, full-stack and threat analysis."
+          title={<>My <span className="neon-text">Projects</span></>}
+          sub="Things I have built and am building."
         />
-        <div className="grid gap-6 md:grid-cols-2">
-          {PROJECTS.map((p, i) => (
-            <ProjectCard key={p.title} project={p} index={i} />
+
+        {/* Filter pills */}
+        <div className="mb-10 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter projects by category">
+          {FILTERS.map((filter) => (
+            <motion.button
+              key={filter}
+              type="button"
+              aria-pressed={active === filter}
+              onClick={() => setActive(filter)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className={`rounded-full border px-5 py-2 font-mono text-xs transition-all duration-200 ${
+                active === filter
+                  ? "border-[#00F5FF] bg-[#00F5FF] text-[#0B0F19] shadow-[0_0_24px_rgba(0,245,255,.3)] font-semibold"
+                  : "border-[#00F5FF]/20 bg-[#00F5FF]/5 text-cyan-100/55 hover:border-[#00F5FF]/50 hover:text-[#00F5FF] hover:bg-[#00F5FF]/10"
+              }`}
+            >
+              {filter}
+            </motion.button>
           ))}
         </div>
+
+        {/* Projects grid */}
+        <motion.div layout className="grid gap-6 md:grid-cols-2">
+          <AnimatePresence mode="popLayout">
+            {visible.map((p, i) => (
+              <motion.div
+                layout
+                key={p.title}
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.95 }}
+                transition={{ duration: 0.3 }}
+              >
+                <ProjectCard project={p} index={i} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+
+        {visible.length === 0 && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            className="rounded-2xl border border-dashed border-[#00F5FF]/20 py-14 text-center font-mono text-sm text-cyan-100/40"
+          >
+            No projects in this category yet.
+          </motion.p>
+        )}
       </div>
     </section>
   );

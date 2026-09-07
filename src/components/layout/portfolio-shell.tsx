@@ -15,9 +15,10 @@ import { Achievements } from "@/components/sections/achievements";
 import { Certifications } from "@/components/sections/certifications";
 import { Contact } from "@/components/sections/contact";
 import { Experience } from "@/components/sections/experience";
-import { GitHubSection } from "@/components/sections/github-section";
+import { Education } from "@/components/sections/education";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
+import { Profiles } from "@/components/sections/profiles";
 import { Skills } from "@/components/sections/skills";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
 
@@ -53,11 +54,12 @@ export function PortfolioShell() {
         <Hero />
         <About />
         <Skills />
-        <Experience />
         <Projects />
+        <Experience />
+        <Education />
         <Certifications />
         <Achievements />
-        <GitHubSection />
+        <Profiles />
         <Contact />
       </main>
 

@@ -21,23 +21,48 @@
   --input: 222 36% 14%;
   --ring: 187 100% 50%;
   --radius: 0.5rem;
-  --font-sans: var(--font-grotesk), system-ui, sans-serif;
-  --font-mono: var(--font-mono), ui-monospace, monospace;
+  --font-sans: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 body {
   background: #0b0f19;
   color: #e5f7ff;
-  font-family: var(--font-grotesk), system-ui, sans-serif;
+  font-family: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+.section-shell {
+  position: relative;
+  padding: 6rem 1rem;
+}
+
+:focus-visible {
+  outline: 2px solid #00f5ff;
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 .font-display {
-  font-family: var(--font-grotesk), system-ui, sans-serif;
+  font-family: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   letter-spacing: -0.02em;
 }
 
 .font-mono {
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 @media (pointer: fine) {
@@ -303,7 +328,7 @@ body {
   background: rgba(8, 11, 20, 0.92);
   border: 1px solid rgba(0, 245, 255, 0.25);
   border-radius: 8px;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   box-shadow: 0 0 30px rgba(0, 245, 255, 0.1), inset 0 0 30px rgba(139, 92, 246, 0.04);
 }
 
@@ -358,7 +383,7 @@ body {
   position: absolute;
   top: 0;
   color: #00f5ff;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   font-size: 12px;
   writing-mode: vertical-rl;
   text-shadow: 0 0 8px #00f5ff;
@@ -366,3 +391,150 @@ body {
   pointer-events: none;
   opacity: 0.25;
 }
+
+/* ─── CSS Animations replacing framer-motion ─── */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.85); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes slideDown {
+  from { height: 0; opacity: 0; }
+  to   { height: auto; opacity: 1; }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.5); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease both;
+  opacity: 0;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease both;
+  opacity: 0;
+}
+
+.animate-fade-in-left {
+  animation: fadeInLeft 0.6s ease both;
+  opacity: 0;
+}
+
+.animate-fade-in-right {
+  animation: fadeInRight 0.6s ease both;
+  opacity: 0;
+}
+
+.animate-fade-in-scale {
+  animation: fadeInScale 0.8s ease both;
+  opacity: 0;
+}
+
+.animate-spin-slow {
+  animation: spinSlow 14s linear infinite;
+}
+
+.animate-float {
+  animation: floatY 3s ease-in-out infinite alternate;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.3s ease both;
+  opacity: 0;
+}
+
+/* Intersection-observer driven reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-left.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-right.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Mobile-menu slide */
+.mobile-menu-enter {
+  overflow: hidden;
+  animation: slideDown 0.3s ease forwards;
+}
+
+/* hover lift */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-6px);
+}
+
+/* scroll-progress */
+.scroll-progress-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: 50;
+  background: linear-gradient(to right, #00F5FF, #8B5CF6, #EC4899);
+  transform-origin: left;
+  box-shadow: 0 0 8px rgba(0,245,255,0.5);
+}
+

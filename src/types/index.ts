@@ -1,5 +1,10 @@
-import type { LucideIcon } from "lucide-react";
+import type { ComponentType } from "react";
 import type { ReactNode } from "react";
+import type { FaIconProps } from "@/components/common/fa-icon";
+
+// Generic icon component type — works with both FA wrapped icons and any component
+// that accepts className and optional size
+export type IconComponent = ComponentType<FaIconProps>;
 
 export interface Profile {
   name: string;
@@ -10,6 +15,9 @@ export interface Profile {
   github: string;
   linkedin: string;
   leetcode: string;
+  tryhackme?: string;
+  hackthebox?: string;
+  codolio?: string;
   resume: string;
   tagline: string;
 }
@@ -21,7 +29,7 @@ export interface NavItem {
 
 export interface SkillGroup {
   title: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   color: string;
   items: string[];
 }
@@ -33,7 +41,10 @@ export interface Experience {
   location: string;
   color: string;
   items: string[];
+  technologies: string[];
 }
+
+export type ProjectCategory = "Cybersecurity" | "AI/ML" | "Full Stack" | "Cloud" | "SIEM";
 
 export interface Project {
   title: string;
@@ -41,28 +52,31 @@ export interface Project {
   desc: string;
   stack: string[];
   features: string[];
-  icon: LucideIcon;
+  icon: IconComponent;
   color: string;
   image: string;
   live: string;
   github: string;
+  categories: ProjectCategory[];
 }
 
 export interface Certification {
   name: string;
   org: string;
   color: string;
-  icon: LucideIcon;
+  icon: IconComponent;
+  date?: string;
+  credential?: string;
 }
 
 export interface AchievementHighlight {
-  icon: LucideIcon;
+  icon: IconComponent;
   title: string;
   desc: string;
 }
 
 export interface SocialLink {
-  icon: LucideIcon;
+  icon: IconComponent;
   label: string;
   value: string;
   href: string;
@@ -71,6 +85,7 @@ export interface SocialLink {
 export interface ContactFormData {
   name: string;
   email: string;
+  subject: string;
   message: string;
 }
 
@@ -94,8 +109,9 @@ export interface CounterProps {
   to: number;
   suffix?: string;
   label: string;
-  icon: LucideIcon;
+  icon: IconComponent;
   color: string;
+  decimals?: number;
 }
 
 export interface TypingTextProps {
@@ -111,7 +127,7 @@ export interface LoadingScreenProps {
 }
 
 export interface AboutCard {
-  icon: LucideIcon;
+  icon: IconComponent;
   title: string;
   desc: string;
   color: "cyan" | "purple" | "pink";

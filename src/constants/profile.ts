@@ -9,6 +9,8 @@ export const PROFILE: Profile = {
   github: "https://github.com/anuj-ahlawat",
   linkedin: "https://linkedin.com/in/anujahlawat07",
   leetcode: "https://leetcode.com/anuj-ahlawat",
+  tryhackme: "https://tryhackme.com/p/anujahlawat2410",
+  codolio: "https://codolio.com/profile/anuj-ahlawat",
   resume: "/resume.pdf",
-  tagline: "Building secure, scalable, and intelligent digital experiences.",
+  tagline: "Securing systems, engineering scalable products, and applying AI to real-world threats.",
 };

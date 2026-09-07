@@ -1,50 +1,37 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Award } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faArrowUpRightFromSquare, faAward, faCalendarDays } from "@fortawesome/free-solid-svg-icons";
 
 import { SectionHeader } from "@/components/common/section-header";
 import { CERTIFICATIONS } from "@/constants/certifications";
 
 export function Certifications() {
   return (
-    <section id="certifications" className="relative py-24 px-4">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeader
-          tag="CERTIFICATIONS"
-          title={
-            <>
-              &gt; <span className="neon-text">verified credentials</span>
-            </>
-          }
-          sub="Industry-recognized credentials in security and cloud."
-        />
+    <section id="certifications" className="relative py-28 px-4 overflow-hidden">
+      <div className="mx-auto max-w-6xl relative">
+        <SectionHeader tag="CERTIFICATIONS" title={<>Certifications &amp; <span className="neon-text">Credentials</span></>} sub="Industry-recognized credentials and milestones earned." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CERTIFICATIONS.map((c, i) => (
-            <motion.div
-              key={c.name}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: i * 0.06 }}
-              whileHover={{ y: -5 }}
-              className="group relative overflow-hidden rounded-xl glass p-5"
-            >
-              <div
-                className={`absolute -right-12 -top-12 h-32 w-32 rounded-full bg-gradient-to-br ${c.color} opacity-20 blur-2xl transition-opacity group-hover:opacity-50`}
-              />
+            <motion.div key={c.name} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.5, delay: i * 0.06 }} whileHover={{ y: -6, scale: 1.02 }} className="group relative overflow-hidden rounded-2xl glass p-5 hover:border-[#00F5FF]/40 transition-all">
+              <div className={`absolute -right-12 -top-12 h-36 w-36 rounded-full bg-gradient-to-br ${c.color} opacity-15 blur-2xl transition-opacity duration-500 group-hover:opacity-35`} />
               <div className="relative flex items-start gap-4">
-                <div
-                  className={`flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${c.color}`}
-                >
-                  <c.icon className="h-5 w-5 text-[#0B0F19]" />
+                <div className={`flex h-13 w-13 flex-shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br ${c.color} p-3 shadow-lg`}>
+                  <c.icon className="h-6 w-6 text-[#0B0F19]" />
                 </div>
-                <div>
-                  <h3 className="font-display font-semibold">{c.name}</h3>
-                  <p className="font-mono text-xs text-cyan-100/70">{c.org}</p>
-                  <div className="mt-2 inline-flex items-center gap-1 font-mono text-[11px] text-[#00F5FF]">
-                    <Award className="h-3 w-3" /> VERIFIED
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-display font-bold text-sm leading-snug">{c.name}</h3>
+                  <p className="font-mono text-xs text-cyan-100/60 mt-0.5">{c.org}</p>
+                  <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] text-[#00F5FF] bg-[#00F5FF]/10 rounded-full px-2 py-0.5">
+                    <FontAwesomeIcon icon={faAward} className="h-3 w-3" /> VERIFIED
                   </div>
+                  {c.date && <p className="mt-2 flex items-center gap-1.5 font-mono text-[10px] text-cyan-100/40"><FontAwesomeIcon icon={faCalendarDays} className="h-3 w-3" /> {c.date}</p>}
+                  {c.credential && (
+                    <a href={c.credential} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-1 font-mono text-xs text-[#EC4899] hover:text-[#00F5FF] transition-colors group/link">
+                      View credential <FontAwesomeIcon icon={faArrowUpRightFromSquare} className="h-3 w-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition-transform" />
+                    </a>
+                  )}
                 </div>
               </div>
             </motion.div>

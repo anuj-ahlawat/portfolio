@@ -1,5 +1,6 @@
-import { BookOpen, FileSearch, Network, Shield } from "lucide-react";
+import { faBookOpen, faNetworkWired, faMagnifyingGlass, faShieldHalved } from "@fortawesome/free-solid-svg-icons";
 
+import { createFaIcon } from "@/components/common/fa-icon";
 import { PROFILE } from "@/constants/profile";
 import type { Project } from "@/types";
 
@@ -14,11 +15,12 @@ export const PROJECTS: Project[] = [
       "Automated detection: DoS, brute-force, port scans, botnet",
       "Alerting & event visualization",
     ],
-    icon: Shield,
+    icon: createFaIcon(faShieldHalved),
     color: "from-[#EC4899] to-[#8B5CF6]",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80",
     live: "#",
     github: PROFILE.github,
+    categories: ["SIEM", "AI/ML", "Cybersecurity"],
   },
   {
     title: "Network Packet Analyzer",
@@ -30,11 +32,12 @@ export const PROJECTS: Project[] = [
       "TCP, UDP, ICMP, DNS traffic analysis",
       "Wireshark integration for validation",
     ],
-    icon: Network,
+    icon: createFaIcon(faNetworkWired),
     color: "from-[#00F5FF] to-[#3b82f6]",
     image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80",
     live: "#",
     github: PROFILE.github,
+    categories: ["Cybersecurity"],
   },
   {
     title: "Log Analysis & Security Monitoring",
@@ -46,11 +49,12 @@ export const PROJECTS: Project[] = [
       "Real-time alerts & summary reports",
       "Regex-driven accuracy improvements",
     ],
-    icon: FileSearch,
+    icon: createFaIcon(faMagnifyingGlass),
     color: "from-[#8B5CF6] to-[#EC4899]",
     image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80",
     live: "#",
     github: PROFILE.github,
+    categories: ["Cybersecurity", "SIEM"],
   },
   {
     title: "Research: AI-Driven IDS",
@@ -62,10 +66,11 @@ export const PROJECTS: Project[] = [
       "Custom feature engineering pipeline",
       "Evaluation across benchmark datasets",
     ],
-    icon: BookOpen,
+    icon: createFaIcon(faBookOpen),
     color: "from-emerald-400 to-[#00F5FF]",
     image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&q=80",
     live: "#",
     github: PROFILE.github,
+    categories: ["AI/ML", "Cybersecurity"],
   },
 ];

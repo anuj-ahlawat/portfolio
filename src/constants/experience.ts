@@ -9,8 +9,9 @@ export const EXPERIENCES: Experience[] = [
     color: "from-[#EC4899] to-[#EF4444]",
     items: [
       "Developed a real-time geolocation API processing 30GB+ of data, integrated with a Next.js frontend enabling seamless store search across 1000+ locations",
-      "Optimized large-scale data pipelines using PySpark within Apache Spark, improving processing speed by 15% while gaining hands-on experience with data engineering tools",
+      "Processed and transformed large datasets with Apache Spark and PySpark as part of production data engineering workflows",
       "Built a Java & Spark-based tool to extract metadata from millions of ORC files, enabling efficient large-scale analysis",
     ],
+    technologies: ["PySpark", "Apache Spark", "Java", "Next.js", "ORC", "REST APIs"],
   },
 ];

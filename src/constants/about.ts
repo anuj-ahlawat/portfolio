@@ -1,30 +1,31 @@
-import { Briefcase, GraduationCap, Shield, Trophy } from "lucide-react";
+import { faBriefcase, faGraduationCap, faShieldHalved, faTrophy } from "@fortawesome/free-solid-svg-icons";
 
+import { createFaIcon } from "@/components/common/fa-icon";
 import type { AboutCard } from "@/types";
 
 export const ABOUT_CARDS: AboutCard[] = [
   {
-    icon: GraduationCap,
+    icon: createFaIcon(faGraduationCap),
     title: "Bennett University",
     desc: "B.Tech CSE · CGPA 8.14 · Sep 2023 – Present",
     color: "cyan",
   },
   {
-    icon: Briefcase,
+    icon: createFaIcon(faBriefcase),
     title: "Data Eng. Intern · Airtel",
     desc: "Xtelify, Airtel Digital · Jun – Jul 2025",
     color: "purple",
   },
   {
-    icon: Shield,
+    icon: createFaIcon(faShieldHalved),
     title: "Cyber Practitioner",
-    desc: "200+ TryHackMe labs · CEH certified",
+    desc: "CEH · SOC Level 1 · AI Security",
     color: "pink",
   },
   {
-    icon: Trophy,
-    title: "SIH Hackathon",
-    desc: "24th rank out of 650+ teams",
+    icon: createFaIcon(faTrophy),
+    title: "Competitive Security",
+    desc: "HTB Cyber Apocalypse · Global rank 632",
     color: "cyan",
   },
 ];
@@ -39,7 +40,7 @@ export const ABOUT_INTERESTS = [
 ];
 
 export const ABOUT_COLOR_MAP: Record<AboutCard["color"], string> = {
-  cyan: "from-[#00F5FF]/20 to-transparent text-[#00F5FF] glow-cyan-box",
-  purple: "from-[#8B5CF6]/20 to-transparent text-[#8B5CF6] glow-purple-box",
-  pink: "from-[#EC4899]/20 to-transparent text-[#EC4899] glow-pink-box",
+  cyan: "from-[#00F5FF] to-[#3b82f6]",
+  purple: "from-[#8B5CF6] to-[#EC4899]",
+  pink: "from-[#EC4899] to-red-500",
 };

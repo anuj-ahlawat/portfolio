@@ -1,18 +1,7 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { Providers } from "@/providers/providers";
 import "@/styles/globals.css";
-
-const grotesk = Space_Grotesk({
-  variable: "--font-grotesk",
-  subsets: ["latin"],
-});
-
-const mono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-});
 
 export const metadata: Metadata = {
   title: "Anuj Ahlawat // Cybersecurity Engineer & Full Stack Developer",
@@ -48,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${grotesk.variable} ${mono.variable} dark`}>
+    <html lang="en" className="dark">
       <body className="min-h-full bg-[#0B0F19] font-sans text-white antialiased">
         <Providers>{children}</Providers>
       </body>

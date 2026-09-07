@@ -8,11 +8,8 @@ export interface ContactResponse {
 export async function submitContactForm(
   form: ContactFormData,
 ): Promise<ContactResponse> {
-  const res = await fetch("/api/contact", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(form),
-  });
-
-  return res.json();
+  const subject = encodeURIComponent(`[Portfolio] ${form.subject}`);
+  const body = encodeURIComponent(`Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`);
+  window.location.href = `mailto:anujahlawat2410@gmail.com?subject=${subject}&body=${body}`;
+  return { ok: true };
 }

@@ -1,98 +1,206 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { Download, Menu, X } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import {
+  faBars,
+  faDownload,
+  faXmark,
+  faTerminal,
+} from "@fortawesome/free-solid-svg-icons";
+import {
+  faGithub,
+  faLinkedin,
+} from "@fortawesome/free-brands-svg-icons";
 import { useEffect, useState } from "react";
 
 import { NAV_ITEMS } from "@/constants/navigation";
 import { PROFILE } from "@/constants/profile";
-import { Button } from "@/components/ui/button";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState("#home");
 
   useEffect(() => {
-    const s = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", s);
+    const s = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", s, { passive: true });
     return () => window.removeEventListener("scroll", s);
   }, []);
 
+  useEffect(() => {
+    const ids = ["home", ...NAV_ITEMS.map((i) => i.href.slice(1))];
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((e) => e.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActive(`#${visible.target.id}`);
+      },
+      { rootMargin: "-20% 0px -60%", threshold: [0, 0.25, 0.5] }
+    );
+    sections.forEach((s) => observer.observe(s));
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <motion.nav
-      initial={{ y: -80, opacity: 0 }}
+    <motion.header
+      initial={{ y: -100, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, delay: 0.1 }}
-      className={`fixed left-0 right-0 top-0 z-40 transition-all ${scrolled ? "py-3" : "py-5"}`}
+      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+      className="fixed inset-x-0 top-0 z-50"
     >
+      {/* ── Main bar ── */}
       <div
-        className={`mx-auto max-w-6xl px-4 transition-all ${scrolled ? "glass-strong rounded-xl mx-4 md:mx-auto" : ""}`}
+        className={`mx-auto transition-all duration-500 ${
+          scrolled
+            ? "mt-3 max-w-5xl rounded-2xl glass-strong border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.4)] px-5 py-3"
+            : "max-w-7xl px-6 py-5"
+        }`}
       >
-        <div className="flex items-center justify-between">
-          <a href="#home" className="flex items-center gap-2 font-display font-bold">
-            <div className="flex h-9 w-9 items-center justify-center rounded-md bg-gradient-to-br from-[#00F5FF] to-[#8B5CF6] glow-cyan-box">
-              <span className="text-xs text-[#0B0F19] font-bold">&lt;AA/&gt;</span>
+        <div className="flex items-center justify-between gap-6">
+
+          {/* Brand */}
+          <a href="#home" className="group flex items-center gap-3 flex-shrink-0">
+            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#00F5FF] to-[#8B5CF6] shadow-[0_0_20px_rgba(0,245,255,0.35)] group-hover:shadow-[0_0_30px_rgba(0,245,255,0.55)] transition-shadow">
+              <FontAwesomeIcon icon={faTerminal} className="h-4 w-4 text-[#0B0F19]" />
             </div>
-            <span className="hidden sm:inline neon-text text-lg">anuj_ahlawat</span>
+            <div className="hidden sm:block">
+              <div className="font-display text-sm font-black neon-text tracking-wider leading-none">ANUJ</div>
+              <div className="font-mono text-[9px] text-cyan-100/40 tracking-[0.2em] leading-none mt-0.5">AHLAWAT</div>
+            </div>
           </a>
 
-          <div className="hidden md:flex items-center gap-1 font-mono">
-            {NAV_ITEMS.map((i) => (
-              <a
-                key={i.href}
-                href={i.href}
-                className="rounded px-2.5 py-1 text-xs text-cyan-100/70 transition-colors hover:bg-cyan-400/10 hover:text-[#00F5FF]"
-              >
-                {i.label}
-              </a>
-            ))}
-          </div>
+          {/* Desktop nav — centered */}
+          <nav className="hidden lg:flex items-center gap-0.5 rounded-xl border border-white/6 bg-white/3 px-2 py-1.5 backdrop-blur-sm">
+            {NAV_ITEMS.map((item) => {
+              const isActive = active === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`relative px-3.5 py-1.5 rounded-lg font-sans text-[13px] font-medium transition-all duration-200 ${
+                    isActive
+                      ? "text-[#0B0F19]"
+                      : "text-cyan-100/55 hover:text-white"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="active-nav"
+                      className="absolute inset-0 rounded-lg bg-gradient-to-r from-[#00F5FF] to-[#8B5CF6]"
+                      transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                    />
+                  )}
+                  <span className="relative z-10">{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
 
-          <div className="flex items-center gap-2">
-            <Button
-              asChild
-              size="sm"
-              className="hidden sm:flex bg-gradient-to-r from-[#00F5FF] to-[#8B5CF6] text-[#0B0F19] font-semibold hover:opacity-90 glow-cyan-box"
-            >
-              <a href={PROFILE.resume} download>
-                <Download className="mr-1 h-4 w-4" />
-                resume.pdf
+          {/* Right actions */}
+          <div className="flex items-center gap-2 flex-shrink-0">
+            {/* Social mini-links — desktop only */}
+            <div className="hidden xl:flex items-center gap-1 mr-1">
+              <a href={PROFILE.github} target="_blank" rel="noreferrer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-cyan-100/45 hover:text-[#00F5FF] hover:bg-[#00F5FF]/8 transition-all"
+                aria-label="GitHub">
+                <FontAwesomeIcon icon={faGithub} className="h-3.5 w-3.5" />
               </a>
-            </Button>
+              <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"
+                className="flex h-8 w-8 items-center justify-center rounded-lg text-cyan-100/45 hover:text-[#00F5FF] hover:bg-[#00F5FF]/8 transition-all"
+                aria-label="LinkedIn">
+                <FontAwesomeIcon icon={faLinkedin} className="h-3.5 w-3.5" />
+              </a>
+              <div className="w-px h-4 bg-white/10 mx-1" />
+            </div>
+
+            {/* Resume CTA */}
+            <motion.a
+              href={PROFILE.resume}
+              download
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              className="hidden sm:flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00F5FF] to-[#8B5CF6] px-4 py-2 font-mono text-[12px] font-bold text-[#0B0F19] shadow-[0_0_20px_rgba(0,245,255,0.25)] hover:shadow-[0_0_28px_rgba(0,245,255,0.4)] transition-shadow"
+            >
+              <FontAwesomeIcon icon={faDownload} className="h-3 w-3" />
+              Resume
+            </motion.a>
+
+            {/* Hamburger — mobile only */}
             <button
               onClick={() => setOpen(!open)}
-              className="md:hidden text-white"
+              className="flex lg:hidden h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white hover:bg-white/10 transition-colors"
+              aria-expanded={open}
               aria-label={open ? "Close menu" : "Open menu"}
             >
-              {open ? <X size={22} /> : <Menu size={22} />}
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={open ? "x" : "menu"}
+                  initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
+                  animate={{ rotate: 0, opacity: 1, scale: 1 }}
+                  exit={{ rotate: 90, opacity: 0, scale: 0.5 }}
+                  transition={{ duration: 0.15 }}
+                >
+                  <FontAwesomeIcon icon={open ? faXmark : faBars} className="h-4 w-4" />
+                </motion.span>
+              </AnimatePresence>
             </button>
           </div>
         </div>
 
+        {/* ── Mobile drawer ── */}
         <AnimatePresence>
           {open && (
             <motion.div
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="md:hidden overflow-hidden"
+              transition={{ duration: 0.28, ease: "easeInOut" }}
+              className="overflow-hidden lg:hidden"
             >
-              <div className="flex flex-col gap-1 pt-3 font-mono">
-                {NAV_ITEMS.map((i) => (
-                  <a
-                    key={i.href}
-                    href={i.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded px-3 py-2 text-xs text-cyan-100/80 hover:bg-cyan-400/10"
-                  >
-                    {i.label}
+              <div className="border-t border-white/8 mt-3 pt-4 pb-2 flex flex-col gap-1">
+                {NAV_ITEMS.map((item) => {
+                  const isActive = active === item.href;
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className={`rounded-xl px-4 py-3 font-sans text-sm font-medium transition-all ${
+                        isActive
+                          ? "bg-gradient-to-r from-[#00F5FF]/15 to-[#8B5CF6]/15 text-[#00F5FF] border border-[#00F5FF]/25"
+                          : "text-cyan-100/70 hover:bg-white/5 hover:text-white"
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  );
+                })}
+
+                {/* Mobile social + resume */}
+                <div className="mt-3 flex items-center gap-2 border-t border-white/8 pt-4">
+                  <a href={PROFILE.github} target="_blank" rel="noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-100/60 hover:text-[#00F5FF]">
+                    <FontAwesomeIcon icon={faGithub} className="h-4 w-4" />
                   </a>
-                ))}
+                  <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-100/60 hover:text-[#00F5FF]">
+                    <FontAwesomeIcon icon={faLinkedin} className="h-4 w-4" />
+                  </a>
+                  <a href={PROFILE.resume} download
+                    className="ml-auto flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#00F5FF] to-[#8B5CF6] px-5 py-2.5 font-mono text-[12px] font-bold text-[#0B0F19]">
+                    <FontAwesomeIcon icon={faDownload} className="h-3 w-3" />
+                    Resume
+                  </a>
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-    </motion.nav>
+    </motion.header>
   );
 }

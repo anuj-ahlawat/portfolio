@@ -1,6 +1,9 @@
 "use client";
 
-import { motion } from "framer-motion";
+/* GitHub stat services return dynamically generated image URLs that are not stable Next image assets. */
+/* eslint-disable @next/next/no-img-element */
+
+import { useEffect, useRef, useState } from "react";
 
 import { SectionHeader } from "@/components/common/section-header";
 import {
@@ -9,6 +12,19 @@ import {
 } from "@/constants/github";
 
 export function GitHubSection() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([e]) => { if (e.isIntersecting) { setInView(true); obs.disconnect(); } },
+      { rootMargin: "-30px" }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
+
   return (
     <section className="relative py-24 px-4">
       <div className="mx-auto max-w-6xl">
@@ -16,22 +32,18 @@ export function GitHubSection() {
           tag="GITHUB.ACTIVITY"
           title={
             <>
-              &gt; <span className="neon-text">code stream</span>
+              Code <span className="neon-text">Stream</span>
             </>
           }
           sub="Live data from GitHub — streaks, languages and contributions."
         />
 
-        <div className="grid gap-4 lg:grid-cols-3">
+        <div ref={ref} className="grid gap-4 lg:grid-cols-3">
           {GITHUB_STAT_CARDS.map((src, i) => (
-            <motion.div
+            <div
               key={i}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: i * 0.1 }}
-              whileHover={{ y: -5 }}
-              className="neon-border rounded-xl p-4 flex items-center justify-center min-h-[200px]"
+              className={`neon-border rounded-xl p-4 flex items-center justify-center min-h-[200px] hover-lift reveal${inView ? " in-view" : ""}`}
+              style={{ transitionDelay: `${i * 0.1}s` }}
             >
               <img
                 src={src}
@@ -41,15 +53,13 @@ export function GitHubSection() {
                   e.currentTarget.style.opacity = "0.3";
                 }}
               />
-            </motion.div>
+            </div>
           ))}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="mt-4 neon-border rounded-xl p-4 flex items-center justify-center overflow-x-auto"
+        <div
+          className={`mt-4 neon-border rounded-xl p-4 flex items-center justify-center overflow-x-auto reveal${inView ? " in-view" : ""}`}
+          style={{ transitionDelay: "0.3s" }}
         >
           <img
             src={GITHUB_CONTRIBUTION_GRAPH}
@@ -59,7 +69,7 @@ export function GitHubSection() {
               e.currentTarget.style.opacity = "0.3";
             }}
           />
-        </motion.div>
+        </div>
       </div>
     </section>
   );
