@@ -6,7 +6,6 @@ import {
   faBars,
   faDownload,
   faXmark,
-  faTerminal,
 } from "@fortawesome/free-solid-svg-icons";
 import {
   faGithub,
@@ -14,6 +13,7 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { useEffect, useState } from "react";
 
+import { BrandLogo } from "@/components/common/brand-logo";
 import { NAV_ITEMS } from "@/constants/navigation";
 import { PROFILE } from "@/constants/profile";
 
@@ -27,6 +27,15 @@ export function Navbar() {
     window.addEventListener("scroll", s, { passive: true });
     return () => window.removeEventListener("scroll", s);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open]);
 
   useEffect(() => {
     const ids = ["home", ...NAV_ITEMS.map((i) => i.href.slice(1))];
@@ -62,14 +71,8 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-6">
 
           {/* Brand */}
-          <a href="#home" className="group flex items-center gap-3 flex-shrink-0">
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#00F5FF] to-[#8B5CF6] shadow-[0_0_20px_rgba(0,245,255,0.35)] group-hover:shadow-[0_0_30px_rgba(0,245,255,0.55)] transition-shadow">
-              <FontAwesomeIcon icon={faTerminal} className="h-4 w-4 text-[#0B0F19]" />
-            </div>
-            <div className="hidden sm:block">
-              <div className="font-display text-sm font-black neon-text tracking-wider leading-none">ANUJ</div>
-              <div className="font-mono text-[9px] text-cyan-100/40 tracking-[0.2em] leading-none mt-0.5">AHLAWAT</div>
-            </div>
+          <a href="#home" className="group flex items-center flex-shrink-0" aria-label="Anuj Ahlawat — Home">
+            <BrandLogo compactOnMobile />
           </a>
 
           {/* Desktop nav — centered */}

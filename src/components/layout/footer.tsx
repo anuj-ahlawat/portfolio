@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { faGithub, faLinkedin } from "@fortawesome/free-brands-svg-icons";
 
+import { BrandLogo } from "@/components/common/brand-logo";
 import { PROFILE } from "@/constants/profile";
 import { NAV_ITEMS } from "@/constants/navigation";
 
@@ -10,11 +11,8 @@ export function Footer() {
     <footer id="footer" className="relative border-t border-[#00F5FF]/10 px-4 pt-10 pb-6">
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col items-center justify-between gap-8 lg:flex-row">
-          <a href="#home" className="flex items-center gap-3 group">
-            <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-[#00F5FF] to-[#8B5CF6] shadow-[0_0_20px_rgba(0,245,255,0.3)]">
-              <span className="text-[11px] font-bold text-[#0B0F19]">&lt;AA/&gt;</span>
-            </div>
-            <span className="neon-text font-display text-lg font-bold">anuj_ahlawat</span>
+          <a href="#home" className="group flex items-center" aria-label="Anuj Ahlawat — Home">
+            <BrandLogo />
           </a>
           <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-6 gap-y-2 font-mono text-xs text-cyan-100/55">
             <a href="#home" className="hover:text-[#00F5FF] transition-colors">Home</a>

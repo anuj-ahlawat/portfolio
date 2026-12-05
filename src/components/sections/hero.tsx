@@ -8,10 +8,10 @@ import {
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faArrowRight,
-  faBolt,
   faChevronDown,
   faCloud,
   faCode,
+  faCodeBranch,
   faDownload,
   faEnvelope,
   faGraduationCap,
@@ -32,7 +32,7 @@ import { PROFILE } from "@/constants/profile";
 const FLOATING_BADGES = [
   {
     icon: faShieldHalved,
-    label: "CYBER-SECURITY",
+    label: "Cybersecurity",
     color: "text-[#00F5FF] border-[#00F5FF]/40 bg-[#00F5FF]/10",
     position: "absolute -left-6 top-10 sm:-left-12",
     delay: 0,
@@ -40,15 +40,23 @@ const FLOATING_BADGES = [
   },
   {
     icon: faCloud,
-    label: "AWS CLOUD",
+    label: "Cloud Security",
     color: "text-[#8B5CF6] border-[#8B5CF6]/40 bg-[#8B5CF6]/10",
     position: "absolute -right-4 top-8 sm:-right-10",
     delay: 0.5,
     dir: 1,
   },
   {
+    icon: faCodeBranch,
+    label: "DevSecOps",
+    color: "text-amber-400 border-amber-400/40 bg-amber-400/10",
+    position: "absolute -top-5 left-1/2 -translate-x-1/2",
+    delay: 0.75,
+    dir: -1,
+  },
+  {
     icon: faRobot,
-    label: "AI / ML",
+    label: "AI/ML",
     color: "text-[#EC4899] border-[#EC4899]/40 bg-[#EC4899]/10",
     position: "absolute -left-3 bottom-8 sm:-left-10",
     delay: 1,
@@ -56,7 +64,7 @@ const FLOATING_BADGES = [
   },
   {
     icon: faCode,
-    label: "FULL-STACK",
+    label: "Full-Stack",
     color: "text-emerald-400 border-emerald-400/40 bg-emerald-400/10",
     position: "absolute -right-2 bottom-10 sm:-right-10",
     delay: 1.5,
@@ -127,7 +135,7 @@ export function Hero() {
               transition={{ duration: 0.5, delay: 0.6 }}
               className="mt-5 flex items-center gap-2 font-mono text-xl sm:text-2xl"
             >
-              <span className="text-[#EC4899] font-bold">//</span>
+              <span className="text-[#EC4899] font-bold">{"//"}</span>
               <TypingText phrases={HERO_PHRASES} />
             </motion.div>
 
@@ -229,7 +237,7 @@ export function Hero() {
                   animate={{ y: [0, b.dir * 10, 0] }}
                   transition={{ duration: 3 + b.delay, repeat: Infinity, delay: b.delay, ease: "easeInOut" }}
                 >
-                  <div className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-mono font-semibold backdrop-blur-md shadow-xl ${b.color}`}>
+                  <div className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-[11px] font-mono font-semibold uppercase backdrop-blur-md shadow-xl ${b.color}`}>
                     <FontAwesomeIcon icon={b.icon} className="h-3.5 w-3.5 flex-shrink-0" />
                     {b.label}
                   </div>

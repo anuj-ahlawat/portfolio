@@ -2,7 +2,7 @@ export const EDUCATION = [
   {
     degree: "B.Tech in Computer Science & Engineering",
     institution: "Bennett University",
-    duration: "Sep 2023 - Present",
+    duration: "Sep 2023 – May 2027",
     location: "Greater Noida, Uttar Pradesh",
     detail: "CGPA: 8.14",
     focus: ["Cybersecurity", "Computer Networks", "Operating Systems", "Data Structures & Algorithms", "DBMS", "AI/ML"],

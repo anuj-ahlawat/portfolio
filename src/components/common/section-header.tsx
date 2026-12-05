@@ -12,9 +12,11 @@ export function SectionHeader({ tag, title, sub }: SectionHeaderProps) {
       transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
       className="mb-14 text-center"
     >
-      {/* Tag pill */}
-      <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[#00F5FF]/25 bg-[#00F5FF]/5 px-5 py-2 text-[11px] font-mono text-[#00F5FF] backdrop-blur-sm">
-        <span className="text-[#EC4899] font-bold">//</span> {tag}
+      {/* Section eyebrow */}
+      <div className="mb-3 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.26em] text-[#00F5FF]/85">
+        <span className="h-px w-6 bg-gradient-to-r from-transparent to-[#00F5FF]/70" />
+        <span>{tag}</span>
+        <span className="h-px w-6 bg-gradient-to-l from-transparent to-[#8B5CF6]/70" />
       </div>
 
       {/* Main title */}

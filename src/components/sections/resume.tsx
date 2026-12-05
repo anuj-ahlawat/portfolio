@@ -11,7 +11,7 @@ const RESUME_HIGHLIGHTS = [
   { label: "Focus", value: "Cybersecurity + Software Engineering" },
   { label: "Experience", value: "Data Engineering Intern at Airtel Digital" },
   { label: "Education", value: "B.Tech CSE, Bennett University · CGPA 8.14" },
-  { label: "Credentials", value: "CEH, Google Cybersecurity, AWS CCP, SOC L1" },
+  { label: "Credentials", value: "CEH, Google Cybersecurity, AWS CCP, SOC L1, AI Security, GCP Security" },
 ];
 
 export function Resume() {
@@ -32,7 +32,7 @@ export function Resume() {
     <section id="resume" className="section-shell relative">
       <div className="mx-auto max-w-5xl">
         <SectionHeader
-          tag="RESUME.PDF"
+          tag="Resume"
           title={
             <>
               My <span className="neon-text">Resume</span>

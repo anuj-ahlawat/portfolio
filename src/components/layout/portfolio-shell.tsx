@@ -19,6 +19,7 @@ import { Education } from "@/components/sections/education";
 import { Hero } from "@/components/sections/hero";
 import { Projects } from "@/components/sections/projects";
 import { Profiles } from "@/components/sections/profiles";
+import { Resume } from "@/components/sections/resume";
 import { Skills } from "@/components/sections/skills";
 import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
 
@@ -60,6 +61,7 @@ export function PortfolioShell() {
         <Certifications />
         <Achievements />
         <Profiles />
+        <Resume />
         <Contact />
       </main>
 

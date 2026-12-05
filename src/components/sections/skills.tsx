@@ -8,9 +8,11 @@ import { useCallback, useEffect, useState } from "react";
 import { SkillCard } from "@/components/cards/skill-card";
 import { SectionHeader } from "@/components/common/section-header";
 import { SKILL_GROUPS } from "@/constants/skills";
+import { useBodyScrollLock } from "@/hooks/use-body-scroll-lock";
 
 export function Skills() {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  useBodyScrollLock(activeIndex !== null);
   const close = useCallback(() => setActiveIndex(null), []);
   const prev = useCallback(() => setActiveIndex((i) => (i !== null && i > 0 ? i - 1 : SKILL_GROUPS.length - 1)), []);
   const next = useCallback(() => setActiveIndex((i) => (i !== null && i < SKILL_GROUPS.length - 1 ? i + 1 : 0)), []);
@@ -32,7 +34,7 @@ export function Skills() {
     <section id="skills" className="relative py-28 px-4 overflow-hidden">
       <div className="absolute inset-0 cyber-grid opacity-25" />
       <div className="relative mx-auto max-w-6xl">
-        <SectionHeader tag="STACK.JSON" title={<>My <span className="neon-text">Skills</span></>} sub="Technologies and tools I work with." />
+        <SectionHeader tag="Tech Stack" title={<>My <span className="neon-text">Skills</span></>} sub="Technologies and tools I work with." />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {SKILL_GROUPS.map((g, i) => (<SkillCard key={g.title} group={g} index={i} onClick={() => setActiveIndex(i)} />))}
         </div>
@@ -40,7 +42,7 @@ export function Skills() {
       <AnimatePresence>
         {activeGroup && activeIndex !== null && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-md px-4" onClick={close}>
-            <motion.div initial={{ opacity: 0, scale: 0.85, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.85, y: 30 }} transition={{ type: "spring", duration: 0.5, bounce: 0.3 }} className="relative w-full max-w-lg terminal-window p-7" onClick={(e) => e.stopPropagation()}>
+            <motion.div role="dialog" aria-modal="true" aria-label={activeGroup.title} initial={{ opacity: 0, scale: 0.85, y: 30 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.85, y: 30 }} transition={{ type: "spring", duration: 0.5, bounce: 0.3 }} className="relative w-full max-w-lg terminal-window p-7" onClick={(e) => e.stopPropagation()}>
               <button onClick={close} className="absolute top-4 right-4 rounded-xl p-2 text-cyan-100/50 hover:text-[#EC4899] hover:bg-[#EC4899]/10 transition-all" aria-label="Close modal">
                 <FontAwesomeIcon icon={faXmark} className="h-5 w-5" />
               </button>

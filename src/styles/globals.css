@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
 @theme inline {
-  --background: 222 36% 7%;
-  --foreground: 180 100% 96%;
-  --card: 222 36% 9%;
-  --card-foreground: 180 100% 96%;
-  --popover: 222 36% 9%;
-  --popover-foreground: 180 100% 96%;
-  --primary: 187 100% 50%;
-  --primary-foreground: 222 36% 7%;
-  --secondary: 262 83% 65%;
-  --secondary-foreground: 0 0% 100%;
-  --muted: 222 36% 14%;
-  --muted-foreground: 215 20% 65%;
-  --accent: 327 73% 60%;
-  --accent-foreground: 0 0% 100%;
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 98%;
-  --border: 222 36% 18%;
-  --input: 222 36% 14%;
-  --ring: 187 100% 50%;
-  --radius: 0.5rem;
+  --color-background: hsl(222 36% 7%);
+  --color-foreground: hsl(180 100% 96%);
+  --color-card: hsl(222 36% 9%);
+  --color-card-foreground: hsl(180 100% 96%);
+  --color-popover: hsl(222 36% 9%);
+  --color-popover-foreground: hsl(180 100% 96%);
+  --color-primary: hsl(187 100% 50%);
+  --color-primary-foreground: hsl(222 36% 7%);
+  --color-secondary: hsl(262 83% 65%);
+  --color-secondary-foreground: hsl(0 0% 100%);
+  --color-muted: hsl(222 36% 14%);
+  --color-muted-foreground: hsl(215 20% 65%);
+  --color-accent: hsl(327 73% 60%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-border: hsl(222 36% 18%);
+  --color-input: hsl(222 36% 14%);
+  --color-ring: hsl(187 100% 50%);
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
   --font-sans: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
@@ -29,6 +31,7 @@ body {
   background: #0b0f19;
   color: #e5f7ff;
   font-family: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
+  overflow-x: hidden;
 }
 
 html {
@@ -88,36 +91,46 @@ html {
 /* CYBERPUNK CURSOR */
 .cursor-dot {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 6px;
   height: 6px;
   background: #00f5ff;
   border-radius: 50%;
   pointer-events: none;
   z-index: 9999;
+  will-change: transform, opacity;
   box-shadow: 0 0 12px #00f5ff, 0 0 24px #00f5ff;
-  transition: transform 0.06s linear;
+  transition: transform 0.06s linear, opacity 0.2s ease;
 }
 
 .cursor-ring {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 32px;
   height: 32px;
   border: 1px solid #00f5ff;
   border-radius: 50%;
   pointer-events: none;
   z-index: 9998;
+  will-change: transform, opacity;
   box-shadow: 0 0 18px rgba(0, 245, 255, 0.4), inset 0 0 10px rgba(0, 245, 255, 0.2);
   transition:
-    transform 0.16s ease-out,
+    transform 0.14s ease-out,
     width 0.18s ease,
     height 0.18s ease,
+    margin 0.18s ease,
     border-color 0.18s ease,
-    box-shadow 0.18s ease;
+    box-shadow 0.18s ease,
+    opacity 0.2s ease;
 }
 
 .cursor-ring.hovered {
-  width: 56px;
-  height: 56px;
+  width: 52px;
+  height: 52px;
+  margin-left: -10px;
+  margin-top: -10px;
   border-color: #ec4899;
   box-shadow: 0 0 30px rgba(236, 72, 153, 0.7);
   background: rgba(139, 92, 246, 0.1);
@@ -242,6 +255,8 @@ html {
   top: 0;
   left: 0;
   width: 100%;
+  pointer-events: none;
+  -webkit-text-fill-color: currentColor;
 }
 
 .glitch::before {
@@ -320,7 +335,7 @@ html {
   a,
   button,
   [role="button"] {
-    cursor: none;
+    cursor: pointer;
   }
 }
 

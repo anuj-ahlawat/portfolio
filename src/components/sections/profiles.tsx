@@ -12,8 +12,8 @@ export function Profiles() {
     <section id="profiles" className="section-shell overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-[#8B5CF6]/5 to-transparent" />
       <div className="mx-auto max-w-6xl">
-        <SectionHeader tag="PROFILES.JSON" title={<>Coding <span className="neon-text">Profiles</span></>} sub="Find me on these competitive programming and security platforms." />
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeader tag="Profiles" title={<>Coding <span className="neon-text">Profiles</span></>} sub="Find me on these competitive programming and security platforms." />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {PROFILES.map((profile, index) => (
             <motion.a
               key={profile.name}

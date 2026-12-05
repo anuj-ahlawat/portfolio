@@ -12,5 +12,5 @@ export const PROFILE: Profile = {
   tryhackme: "https://tryhackme.com/p/anujahlawat2410",
   codolio: "https://codolio.com/profile/anuj-ahlawat",
   resume: "/resume.pdf",
-  tagline: "Securing systems, engineering scalable products, and applying AI to real-world threats.",
+  tagline: "Securing systems, automating DevSecOps, and applying AI to real-world threats.",
 };

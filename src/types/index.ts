@@ -1,10 +1,6 @@
-import type { ComponentType } from "react";
-import type { ReactNode } from "react";
-import type { FaIconProps } from "@/components/common/fa-icon";
+import type { ComponentType, ReactNode } from "react";
 
-// Generic icon component type — works with both FA wrapped icons and any component
-// that accepts className and optional size
-export type IconComponent = ComponentType<FaIconProps>;
+import type { FaIconProps } from "@/components/common/fa-icon";
 
 export interface Profile {
   name: string;
@@ -29,7 +25,7 @@ export interface NavItem {
 
 export interface SkillGroup {
   title: string;
-  icon: IconComponent;
+  icon: ComponentType<FaIconProps>;
   color: string;
   items: string[];
 }
@@ -44,7 +40,7 @@ export interface Experience {
   technologies: string[];
 }
 
-export type ProjectCategory = "Cybersecurity" | "AI/ML" | "Full Stack" | "Cloud" | "SIEM";
+export type ProjectCategory = "Cybersecurity" | "AI/ML" | "Full Stack" | "Cloud" | "SIEM" | "DevSecOps";
 
 export interface Project {
   title: string;
@@ -52,7 +48,7 @@ export interface Project {
   desc: string;
   stack: string[];
   features: string[];
-  icon: IconComponent;
+  icon: ComponentType<FaIconProps>;
   color: string;
   image: string;
   live: string;
@@ -64,19 +60,19 @@ export interface Certification {
   name: string;
   org: string;
   color: string;
-  icon: IconComponent;
+  icon: ComponentType<FaIconProps>;
   date?: string;
   credential?: string;
 }
 
 export interface AchievementHighlight {
-  icon: IconComponent;
+  icon: ComponentType<FaIconProps>;
   title: string;
   desc: string;
 }
 
 export interface SocialLink {
-  icon: IconComponent;
+  icon: ComponentType<FaIconProps>;
   label: string;
   value: string;
   href: string;
@@ -109,7 +105,7 @@ export interface CounterProps {
   to: number;
   suffix?: string;
   label: string;
-  icon: IconComponent;
+  icon: ComponentType<FaIconProps>;
   color: string;
   decimals?: number;
 }
@@ -127,7 +123,7 @@ export interface LoadingScreenProps {
 }
 
 export interface AboutCard {
-  icon: IconComponent;
+  icon: ComponentType<FaIconProps>;
   title: string;
   desc: string;
   color: "cyan" | "purple" | "pink";

@@ -41,7 +41,7 @@ export function Contact() {
     setLoading(true);
     try {
       const data = await submitContactForm(form);
-      if (data.ok) { toast.success("Message transmitted. Anuj will respond soon."); setForm(INITIAL_FORM); }
+      if (data.ok) { toast.success("Opening your email client to send message..."); setForm(INITIAL_FORM); }
       else { toast.error(data.error || "Failed to send"); }
     } catch { toast.error("Network error."); }
     finally { setLoading(false); }
@@ -52,24 +52,56 @@ export function Contact() {
       <div className="pointer-events-none absolute inset-0 cyber-grid opacity-15" />
       <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 h-80 w-[600px] rounded-full bg-[#EC4899]/8 blur-[120px]" />
       <div className="mx-auto max-w-5xl relative">
-        <SectionHeader tag="CONTACT.SH" title={<>Get In <span className="neon-text">Touch</span></>} sub="Feel free to reach out for collaborations or just a hello." />
+        <SectionHeader tag="Contact" title={<>Get In <span className="neon-text">Touch</span></>} sub="Feel free to reach out for collaborations or just a hello." />
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
           {/* LEFT */}
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }} className="space-y-3">
             <h3 className="font-display text-2xl font-bold text-white mb-6">Contact Info</h3>
-            {SOCIALS.map((it, i) => (
-              <motion.a key={it.label} href={it.href} target={it.href.startsWith("http") ? "_blank" : undefined} rel={it.href.startsWith("http") ? "noreferrer" : undefined}
-                initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.07 }} whileHover={{ x: 5 }}
-                className="flex items-center gap-4 rounded-2xl glass p-4 transition-colors hover:border-[#00F5FF]/40 group">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#00F5FF]/15 to-[#EC4899]/15 ring-1 ring-[#00F5FF]/20 group-hover:ring-[#00F5FF]/50 transition-all flex-shrink-0">
-                  <FontAwesomeIcon icon={it.icon} className="h-4 w-4 text-[#00F5FF]" />
-                </div>
-                <div>
-                  <div className="font-mono text-[10px] text-cyan-100/45 uppercase tracking-widest">{it.label}</div>
-                  <div className="font-mono text-sm text-white mt-0.5">{it.value}</div>
-                </div>
-              </motion.a>
-            ))}
+            {SOCIALS.map((it, i) => {
+              const cardContent = (
+                <>
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-[#00F5FF]/15 to-[#EC4899]/15 ring-1 ring-[#00F5FF]/20 group-hover:ring-[#00F5FF]/50 transition-all flex-shrink-0">
+                    <FontAwesomeIcon icon={it.icon} className="h-4 w-4 text-[#00F5FF]" />
+                  </div>
+                  <div>
+                    <div className="font-mono text-[10px] text-cyan-100/45 uppercase tracking-widest">{it.label}</div>
+                    <div className="font-mono text-sm text-white mt-0.5">{it.value}</div>
+                  </div>
+                </>
+              );
+
+              if (it.href === "#") {
+                return (
+                  <motion.div
+                    key={it.label}
+                    initial={{ opacity: 0, y: 10 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.07 }}
+                    className="flex items-center gap-4 rounded-2xl glass p-4 group"
+                  >
+                    {cardContent}
+                  </motion.div>
+                );
+              }
+
+              return (
+                <motion.a
+                  key={it.label}
+                  href={it.href}
+                  target={it.href.startsWith("http") ? "_blank" : undefined}
+                  rel={it.href.startsWith("http") ? "noreferrer" : undefined}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.07 }}
+                  whileHover={{ x: 5 }}
+                  className="flex items-center gap-4 rounded-2xl glass p-4 transition-colors hover:border-[#00F5FF]/40 group"
+                >
+                  {cardContent}
+                </motion.a>
+              );
+            })}
             <div className="mt-2 flex items-center gap-2.5 rounded-2xl glass p-4">
               <span className="relative flex h-2.5 w-2.5 flex-shrink-0">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />

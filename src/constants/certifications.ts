@@ -44,4 +44,11 @@ export const CERTIFICATIONS: Certification[] = [
     date: "Completed",
     credential: "https://tryhackme.com/certificate/THM-VAPVXYONRO",
   },
+  {
+    name: "Security & Compliance on Google Cloud",
+    org: "Google",
+    color: "from-emerald-400 to-[#00F5FF]",
+    icon: createFaIcon(faCloud),
+    date: "Completed",
+  },
 ];

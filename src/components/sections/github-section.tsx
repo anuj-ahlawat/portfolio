@@ -29,7 +29,7 @@ export function GitHubSection() {
     <section className="relative py-24 px-4">
       <div className="mx-auto max-w-6xl">
         <SectionHeader
-          tag="GITHUB.ACTIVITY"
+          tag="GitHub"
           title={
             <>
               Code <span className="neon-text">Stream</span>

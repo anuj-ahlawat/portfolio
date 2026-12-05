@@ -17,7 +17,7 @@ export function About() {
       <div className="pointer-events-none absolute top-1/4 -left-40 h-80 w-80 rounded-full bg-[#8B5CF6]/10 blur-[100px]" />
       <div className="pointer-events-none absolute bottom-1/4 -right-40 h-80 w-80 rounded-full bg-[#00F5FF]/10 blur-[100px]" />
       <div className="mx-auto max-w-6xl relative">
-        <SectionHeader tag="ABOUT.ME" title={<>About <span className="neon-text">Me</span></>} sub="Who I am, what I do, and where I'm headed." />
+        <SectionHeader tag="About" title={<>About <span className="neon-text">Me</span></>} sub="Who I am, what I do, and where I'm headed." />
         <div className="grid items-start gap-14 lg:grid-cols-[320px_1fr]">
           <motion.div initial={{ opacity: 0, x: -40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="flex flex-col items-center gap-5">
             <div className="relative">
@@ -53,7 +53,7 @@ export function About() {
               <h3 className="font-display text-3xl font-bold">Hi, I&apos;m <span className="neon-text">Anuj Ahlawat</span></h3>
               <div className="space-y-3 font-mono text-sm text-cyan-100/75 leading-relaxed">
                 <p>I&apos;m a <span className="text-[#00F5FF]">B.Tech CSE student</span> @ Bennett University with a passion for <span className="text-[#EC4899] font-semibold">Cybersecurity</span>, <span className="text-[#8B5CF6] font-semibold">Full Stack Dev</span>, <span className="text-[#00F5FF] font-semibold">Cloud</span> and <span className="text-[#EC4899] font-semibold">AI/ML</span>.</p>
-                <p>Currently building an AI-driven SIEM platform for real-time threat detection, completed 100+ TryHackMe labs, and authoring a research paper on AI-powered zero-day phishing detection.</p>
+                <p>I&apos;ve built an AI-driven SIEM platform and MailTrace AI, an email-forensics and phishing-investigation platform, completed 300+ TryHackMe labs, and I&apos;m authoring a research paper on AI-powered zero-day phishing detection.</p>
                 <p>I interned at <span className="text-[#00F5FF]">Airtel Digital (Xtelify)</span> as a Data Engineering Intern, working with Apache Spark, PySpark and geolocation APIs at production scale.</p>
               </div>
             </motion.div>
@@ -83,8 +83,8 @@ export function About() {
 
         <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: 0.2 }} className="mt-16 grid grid-cols-2 gap-4 sm:gap-5 md:grid-cols-4">
           <Counter to={8.14} suffix="" label="CGPA" icon={({ className }) => <FontAwesomeIcon icon={faGraduationCap} className={className} />} color="from-[#00F5FF] to-[#3b82f6]" decimals={2} />
-          <Counter to={4} suffix="+" label="Projects Built" icon={({ className }) => <FontAwesomeIcon icon={faBug} className={className} />} color="from-[#8B5CF6] to-[#EC4899]" />
-          <Counter to={5} suffix="" label="Certifications" icon={({ className }) => <FontAwesomeIcon icon={faAward} className={className} />} color="from-[#EC4899] to-red-500" />
+          <Counter to={8} suffix="" label="Projects Built" icon={({ className }) => <FontAwesomeIcon icon={faBug} className={className} />} color="from-[#8B5CF6] to-[#EC4899]" />
+          <Counter to={6} suffix="" label="Certifications" icon={({ className }) => <FontAwesomeIcon icon={faAward} className={className} />} color="from-[#EC4899] to-red-500" />
           <Counter to={250} suffix="+" label="DSA Problems" icon={({ className }) => <FontAwesomeIcon icon={faCode} className={className} />} color="from-emerald-400 to-[#00F5FF]" />
         </motion.div>
       </div>

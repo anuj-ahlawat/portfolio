@@ -24,7 +24,7 @@ export function ProjectCard({ project: p, index: i }: ProjectCardProps) {
       onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mouseX.set(e.clientX - r.left - r.width / 2); mouseY.set(e.clientY - r.top - r.height / 2); }}
       onMouseLeave={() => { mouseX.set(0); mouseY.set(0); }}
       style={{ rotateX, rotateY, transformPerspective: 1200 }}
-      className="group relative"
+      className="group relative h-full"
     >
       <div className={`absolute -inset-0.5 rounded-2xl bg-gradient-to-br ${p.color} opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-60`} />
       <div className="relative overflow-hidden rounded-2xl glass-strong h-full flex flex-col border border-white/5 group-hover:border-white/10 transition-colors">
@@ -45,8 +45,8 @@ export function ProjectCard({ project: p, index: i }: ProjectCardProps) {
           <div className="mt-4 flex flex-wrap gap-1.5">
             {p.stack.map((s) => (<span key={s} className="rounded-lg border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-2 py-0.5 font-mono text-[10px] text-[#8B5CF6]">{s}</span>))}
           </div>
-          <ul className="mt-4 space-y-1.5 font-mono text-[11px] text-cyan-100/65">
-            {p.features.map((f) => (<li key={f} className="flex items-center gap-2"><span className={`h-1 w-1 rounded-full bg-gradient-to-r ${p.color} flex-shrink-0`} />{f}</li>))}
+          <ul className="mt-4 space-y-2 font-mono text-[11px] text-cyan-100/65 leading-relaxed">
+            {p.features.map((f) => (<li key={f} className="flex items-start gap-2"><span className={`mt-1.5 h-1.5 w-1.5 rounded-full bg-gradient-to-r ${p.color} flex-shrink-0`} /><span>{f}</span></li>))}
           </ul>
           <div className="mt-auto flex gap-2 pt-5">
             {p.live !== "#" && (

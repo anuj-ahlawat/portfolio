@@ -11,25 +11,29 @@ export function TypingText({ phrases }: TypingTextProps) {
 
   useEffect(() => {
     const current = phrases[idx % phrases.length];
+    let pauseTimer: ReturnType<typeof setTimeout> | undefined;
     const t = setTimeout(
       () => {
         if (!del) {
           setText(current.slice(0, text.length + 1));
           if (text.length + 1 === current.length) {
-            setTimeout(() => setDel(true), 1400);
+            pauseTimer = setTimeout(() => setDel(true), 1400);
           }
         } else {
           setText(current.slice(0, text.length - 1));
           if (text.length - 1 === 0) {
             setDel(false);
-            setIdx(idx + 1);
+            setIdx((prev) => prev + 1);
           }
         }
       },
       del ? 40 : 70,
     );
 
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      if (pauseTimer) clearTimeout(pauseTimer);
+    };
   }, [text, del, idx, phrases]);
 
   return (

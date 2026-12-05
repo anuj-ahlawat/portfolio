@@ -1,4 +1,13 @@
-import { faBookOpen, faNetworkWired, faMagnifyingGlass, faShieldHalved } from "@fortawesome/free-solid-svg-icons";
+import {
+  faBookOpen,
+  faCodeBranch,
+  faEnvelopeOpenText,
+  faMagnifyingGlass,
+  faNetworkWired,
+  faShieldHalved,
+  faUserShield,
+  faVideo,
+} from "@fortawesome/free-solid-svg-icons";
 
 import { createFaIcon } from "@/components/common/fa-icon";
 import { PROFILE } from "@/constants/profile";
@@ -6,20 +15,71 @@ import type { Project } from "@/types";
 
 export const PROJECTS: Project[] = [
   {
+    title: "MailTrace AI: Email Forensics & Phishing Investigation Platform",
+    date: "Sep 2026",
+    desc: "Evidence-backed email investigation platform (built for SIH problem statement 26106) that analyzes EML/CSV files and exports case reports.",
+    stack: ["FastAPI", "Next.js", "MongoDB", "Celery", "Redis", "Python"],
+    features: [
+      "SPF, DKIM and DMARC authentication analysis, with threat-intel enrichment via VirusTotal, AbuseIPDB and IPinfo",
+      "SHA-256 evidence hashing and chain-of-custody tracking",
+      "ML models achieving 99.23% accuracy and 95.54% macro-F1 on held-out test data",
+    ],
+    icon: createFaIcon(faEnvelopeOpenText),
+    color: "from-[#00F5FF] to-[#8B5CF6]",
+    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80",
+    live: "#",
+    github: "https://github.com/anuj-ahlawat/MailTrace-AI",
+    categories: ["Cybersecurity", "AI/ML", "Full Stack"],
+  },
+  {
+    title: "Automated DevSecOps CI/CD Security Pipeline",
+    date: "Apr 2026",
+    desc: "GitHub Actions pipeline embedding automated security scanning into CI/CD for an intentionally vulnerable OWASP Juice Shop app.",
+    stack: ["GitHub Actions", "Semgrep", "TruffleHog", "Trivy", "Docker"],
+    features: [
+      "Semgrep SAST (OWASP Top 10 + custom JavaScript rules) and TruffleHog secret detection across Git history",
+      "Trivy scanning of dependencies, infrastructure configuration and Docker images",
+      "Automated Docker builds and JSON reports published as workflow artifacts for triage",
+    ],
+    icon: createFaIcon(faCodeBranch),
+    color: "from-emerald-400 to-[#00F5FF]",
+    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=900&q=80",
+    live: "#",
+    github: "https://github.com/anuj-ahlawat/automated-devsecops-security-pipeline",
+    categories: ["DevSecOps", "Cybersecurity", "Cloud"],
+  },
+  {
+    title: "AWS IAM Misconfiguration Scanner & Slack Alert Bot",
+    date: "Mar 2026",
+    desc: "Python tool that audits AWS IAM configurations and alerts on security misconfigurations.",
+    stack: ["Python", "Boto3", "AWS IAM", "Slack Webhooks", "Unittest"],
+    features: [
+      "Detects IAM users without MFA and active access keys older than 90 days",
+      "Classifies findings as HIGH/MEDIUM and sends alerts through Slack Incoming Webhooks",
+      "Read-only permissions, with unit tests covering the detection logic",
+    ],
+    icon: createFaIcon(faUserShield),
+    color: "from-[#00F5FF] to-[#3b82f6]",
+    image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=900&q=80",
+    live: "#",
+    github: "https://github.com/anuj-ahlawat/AWS-IAM-Security-Scanner",
+    categories: ["Cloud", "Cybersecurity"],
+  },
+  {
     title: "AI-Powered SIEM Threat Detection",
     date: "Feb 2026",
-    desc: "AI-driven SIEM platform using ML models trained on CICIDS2017 to detect and classify network attacks in real time.",
-    stack: ["Next.js", "Python", "Scikit-Learn", "CICIDS2017", "TypeScript"],
+    desc: "Full-stack mini SIEM/SOC platform that ingests security logs, runs hybrid threat detection and generates alerts, using ML trained on CICIDS2017.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "Python", "scikit-learn", "Recharts"],
     features: [
-      "Real-time threat monitoring dashboard",
-      "Automated detection: DoS, brute-force, port scans, botnet",
-      "Alerting & event visualization",
+      "Hybrid detection: rules, signatures, threat intelligence, event correlation and Isolation Forest anomaly detection",
+      "SOC dashboard for real-time monitoring, alert triage and log exploration",
+      "AI SOC assistant (Groq) that explains attacks and suggests mitigation steps",
     ],
     icon: createFaIcon(faShieldHalved),
     color: "from-[#EC4899] to-[#8B5CF6]",
     image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=900&q=80",
     live: "#",
-    github: PROFILE.github,
+    github: "https://github.com/anuj-ahlawat/AI-SIEM",
     categories: ["SIEM", "AI/ML", "Cybersecurity"],
   },
   {
@@ -55,6 +115,23 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: PROFILE.github,
     categories: ["Cybersecurity", "SIEM"],
+  },
+  {
+    title: "Intellimeet: AI Video Meeting Platform",
+    date: "Apr 2025",
+    desc: "AI-powered video meeting platform for scheduling, joining and managing meetings, with recordings and AI summaries.",
+    stack: ["Next.js 14", "React", "TypeScript", "Stream Video SDK", "Clerk", "Tailwind CSS"],
+    features: [
+      "Instant, scheduled and personal meeting rooms with invite links and a calendar view",
+      "Recordings, live captions and in-meeting chat",
+      "AI-generated summaries of meeting recordings",
+    ],
+    icon: createFaIcon(faVideo),
+    color: "from-[#8B5CF6] to-[#EC4899]",
+    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=900&q=80",
+    live: "#",
+    github: "https://github.com/anuj-ahlawat/Intellimeet_updated",
+    categories: ["Full Stack", "AI/ML"],
   },
   {
     title: "Research: AI-Driven IDS",
