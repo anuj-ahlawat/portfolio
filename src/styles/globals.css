@@ -156,7 +156,7 @@ html {
     transparent 4px
   );
   pointer-events: none;
-  z-index: 1;
+  z-index: 0;
 }
 
 @keyframes scanmove {
@@ -397,14 +397,14 @@ html {
 .matrix-col {
   position: absolute;
   top: 0;
-  color: #00f5ff;
+  z-index: 0;
+  color: rgba(0, 245, 255, 0.42);
   font-family: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
-  font-size: 12px;
+  font-size: 11px;
   writing-mode: vertical-rl;
-  text-shadow: 0 0 8px #00f5ff;
   animation: matrix-fall linear infinite;
   pointer-events: none;
-  opacity: 0.25;
+  opacity: 0.35;
 }
 
 /* ─── CSS Animations replacing framer-motion ─── */

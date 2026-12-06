@@ -45,12 +45,12 @@ export function SkillCard({ group, index, onClick }: SkillCardProps & { onClick?
             </motion.span>
           ))}
           {group.items.length > 6 && (
-            <span className="rounded-lg border border-[#8B5CF6]/30 bg-[#8B5CF6]/10 px-2 py-1 font-mono text-[11px] text-[#8B5CF6]">
+            <span className="rounded-lg border border-[#8B5CF6]/35 bg-[#8B5CF6]/12 px-2 py-1 font-mono text-[11px] text-purple-300">
               +{group.items.length - 6} more
             </span>
           )}
         </div>
-        <p className="mt-3 font-mono text-[10px] text-cyan-100/25 group-hover:text-[#00F5FF]/60 transition-colors">click to explore →</p>
+        <p className="mt-3 font-mono text-[10px] text-cyan-100/45 group-hover:text-[#00F5FF]/75 transition-colors">click to explore →</p>
       </div>
     </motion.div>
   );

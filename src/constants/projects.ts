@@ -30,6 +30,21 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: "https://github.com/anuj-ahlawat/MailTrace-AI",
     categories: ["Cybersecurity", "AI/ML", "Full Stack"],
+    architecture: {
+      overview:
+        "Asynchronous forensic pipeline separating EML/CSV parsing, external threat-intel enrichment, and ML phishing scoring from the interactive Next.js investigation console.",
+      designDecisions: [
+        "Offload VirusTotal, AbuseIPDB, and IPinfo lookups plus ML inference to Celery + Redis workers so investigator API requests stay non-blocking.",
+        "Persist parsed headers, IOCs, and case reports in MongoDB to accommodate varied email structures and forensic attachments.",
+      ],
+      securityControls: [
+        "SHA-256 evidence hashing at ingestion with chain-of-custody tracking before case report export.",
+        "SPF, DKIM, and DMARC authentication verification paired with ML models (99.23% accuracy, 95.54% macro-F1).",
+      ],
+      tradeOffs: [
+        "Worker-queue architecture introduces Redis/Celery operational overhead compared to synchronous FastAPI handlers, enabling reliable retries under external API rate limits.",
+      ],
+    },
   },
   {
     title: "Automated DevSecOps CI/CD Security Pipeline",
@@ -47,6 +62,21 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: "https://github.com/anuj-ahlawat/automated-devsecops-security-pipeline",
     categories: ["DevSecOps", "Cybersecurity", "Cloud"],
+    architecture: {
+      overview:
+        "Multi-stage GitHub Actions CI/CD security pipeline running SAST, Git-history secret detection, and container/dependency vulnerability scanning.",
+      designDecisions: [
+        "Consolidate Semgrep, TruffleHog, and Trivy outputs into structured JSON workflow artifacts for consistent triage per commit.",
+        "Validate rule coverage against an intentionally vulnerable OWASP Juice Shop baseline.",
+      ],
+      securityControls: [
+        "Semgrep SAST (OWASP Top 10 + custom JavaScript rules) combined with TruffleHog scanning across full Git history.",
+        "Trivy audits covering application dependencies, infrastructure configuration, and built Docker images.",
+      ],
+      tradeOffs: [
+        "Full Git-history and image scanning increases CI runtime, traded off for surfacing leaked secrets and vulnerable base layers prior to deployment.",
+      ],
+    },
   },
   {
     title: "AWS IAM Misconfiguration Scanner & Slack Alert Bot",
@@ -64,6 +94,21 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: "https://github.com/anuj-ahlawat/AWS-IAM-Security-Scanner",
     categories: ["Cloud", "Cybersecurity"],
+    architecture: {
+      overview:
+        "Stateless Python/Boto3 cloud posture scanner auditing AWS IAM identities and routing severity-classified alerts to Slack.",
+      designDecisions: [
+        "Decouple IAM inspection logic from Slack webhook delivery and cover detection paths with Python unittest suites.",
+        "Emit structured HIGH/MEDIUM findings directly to Slack Incoming Webhooks without requiring a database.",
+      ],
+      securityControls: [
+        "Operates strictly with read-only IAM permissions (least privilege) so audits cannot alter account state.",
+        "Detects IAM users missing MFA and active access keys older than 90 days.",
+      ],
+      tradeOffs: [
+        "Stateless execution keeps setup minimal, while delegating long-term finding history to downstream SIEM or log retention.",
+      ],
+    },
   },
   {
     title: "AI-Powered SIEM Threat Detection",
@@ -81,6 +126,21 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: "https://github.com/anuj-ahlawat/AI-SIEM",
     categories: ["SIEM", "AI/ML", "Cybersecurity"],
+    architecture: {
+      overview:
+        "Full-stack mini SIEM/SOC platform pairing FastAPI ingestion and hybrid detection (rules, threat intel, Isolation Forest) with a Next.js + Recharts SOC UI.",
+      designDecisions: [
+        "Separate FastAPI ingestion and scikit-learn scoring (trained on CICIDS2017) from the TypeScript/Next.js dashboard for responsive real-time log exploration.",
+        "Integrate Groq-powered AI SOC assistance to summarize attack context and suggest mitigation steps during triage.",
+      ],
+      securityControls: [
+        "Layered detection combining deterministic signatures, threat-intel lookups, event correlation, and Isolation Forest anomaly scoring.",
+        "Centralized alert triage workflow reducing manual log-correlation overhead.",
+      ],
+      tradeOffs: [
+        "External Groq inference enriches analyst explanations without placing an LLM dependency on the core real-time detection path.",
+      ],
+    },
   },
   {
     title: "Network Packet Analyzer",
@@ -98,6 +158,21 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: PROFILE.github,
     categories: ["Cybersecurity"],
+    architecture: {
+      overview:
+        "Python/Scapy network traffic capture and protocol dissection tool cross-checked against Wireshark captures.",
+      designDecisions: [
+        "Build modular protocol parsers for TCP, UDP, ICMP, and DNS traffic with clean IP/port extraction.",
+        "Cross-validate parsed packet fields directly against Wireshark output for accuracy.",
+      ],
+      securityControls: [
+        "Provides packet-level visibility for investigating suspicious connections and protocol anomalies.",
+        "Operates in passive inspection mode to avoid introducing inline forwarding risk.",
+      ],
+      tradeOffs: [
+        "Python/Scapy prioritizes rapid protocol extensibility and clarity over kernel-level C/eBPF line-rate capture speed.",
+      ],
+    },
   },
   {
     title: "Log Analysis & Security Monitoring",
@@ -115,6 +190,21 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: PROFILE.github,
     categories: ["Cybersecurity", "SIEM"],
+    architecture: {
+      overview:
+        "Cross-platform Python log monitoring tool parsing Windows and Linux authentication events for brute-force activity.",
+      designDecisions: [
+        "Normalize varied Windows and Linux log formats using refined Regex patterns prior to rule evaluation.",
+        "Generate real-time alerts and summary reports directly from host log streams.",
+      ],
+      securityControls: [
+        "Rule-based detection targeting repeated failed-login and brute-force patterns.",
+        "Curated Regex extraction reduces missed events on non-uniform log entries.",
+      ],
+      tradeOffs: [
+        "Lightweight single-host log parsing deploys rapidly without SIEM agent overhead, at the cost of centralized multi-host correlation.",
+      ],
+    },
   },
   {
     title: "Intellimeet: AI Video Meeting Platform",
@@ -132,6 +222,21 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: "https://github.com/anuj-ahlawat/Intellimeet_updated",
     categories: ["Full Stack", "AI/ML"],
+    architecture: {
+      overview:
+        "Real-time video meeting platform combining Next.js 14 App Router, Clerk authentication, and Stream Video SDK with recording summaries.",
+      designDecisions: [
+        "Offload real-time WebRTC media, live captions, and in-meeting chat to Stream Video SDK while managing scheduling and calendar views in Next.js.",
+        "Separate instant, scheduled, and personal room flows behind Clerk-authenticated routes.",
+      ],
+      securityControls: [
+        "Clerk session authentication and signed media tokens gating room creation and join flows.",
+        "Scoped invite links and authenticated access checks for recordings and room controls.",
+      ],
+      tradeOffs: [
+        "Managed Stream Video and Clerk services accelerate delivery and media reliability while introducing third-party service coupling.",
+      ],
+    },
   },
   {
     title: "Research: AI-Driven IDS",
@@ -149,5 +254,20 @@ export const PROJECTS: Project[] = [
     live: "#",
     github: PROFILE.github,
     categories: ["AI/ML", "Cybersecurity"],
+    architecture: {
+      overview:
+        "Deep learning and NLP research pipeline focused on detecting zero-day phishing attacks beyond static signature lists.",
+      designDecisions: [
+        "Build a custom Python feature-engineering pipeline combining lexical, structural, and NLP representations.",
+        "Benchmark detection performance across established evaluation datasets for generalization.",
+      ],
+      securityControls: [
+        "Designed to catch unseen zero-day phishing campaigns that evade blocklists and heuristic rules.",
+        "Out-of-sample benchmark validation helps surface dataset bias and overfitting.",
+      ],
+      tradeOffs: [
+        "Deep learning models improve zero-day generalization over rule-based filters, with higher training compute and lower explainability.",
+      ],
+    },
   },
 ];

@@ -27,7 +27,7 @@ export function Achievements() {
                 key={a.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, amount: "some" }}
                 transition={{ delay: i * 0.1, duration: 0.5 }}
                 whileHover={{ x: 4 }}
                 className={`neon-border rounded-2xl p-5 flex items-start gap-4 hover:border-[#00F5FF]/40 transition-colors ${isLastOdd ? "md:col-span-2" : ""}`}
@@ -36,8 +36,8 @@ export function Achievements() {
                   <a.icon className="h-5 w-5 text-[#00F5FF]" />
                 </div>
                 <div>
-                  <h4 className="font-display font-bold text-base">{a.title}</h4>
-                  <p className="mt-1 font-mono text-xs text-cyan-100/60 leading-relaxed">{a.desc}</p>
+                  <h4 className="font-display font-bold text-base text-white">{a.title}</h4>
+                  <p className="mt-1 font-mono text-xs text-cyan-100/75 leading-relaxed">{a.desc}</p>
                 </div>
               </motion.div>
             );

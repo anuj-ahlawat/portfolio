@@ -71,7 +71,11 @@ export function Navbar() {
         <div className="flex items-center justify-between gap-6">
 
           {/* Brand */}
-          <a href="#home" className="group flex items-center flex-shrink-0" aria-label="Anuj Ahlawat — Home">
+          <a
+            href="#home"
+            className="group flex items-center flex-shrink-0 rounded-xl px-1 py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00F5FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B0F19]"
+            aria-label="Anuj Ahlawat — Back to top"
+          >
             <BrandLogo compactOnMobile />
           </a>
 
@@ -83,8 +87,8 @@ export function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`relative px-3.5 py-1.5 rounded-lg font-sans text-[13px] font-medium transition-all duration-200 ${
+                  aria-current={isActive ? "location" : undefined}
+                  className={`relative whitespace-nowrap px-3.5 py-1.5 rounded-lg font-sans text-[13px] font-medium transition-all duration-200 ${
                     isActive
                       ? "text-[#0B0F19]"
                       : "text-cyan-100/55 hover:text-white"
@@ -185,11 +189,11 @@ export function Navbar() {
 
                 {/* Mobile social + resume */}
                 <div className="mt-3 flex items-center gap-2 border-t border-white/8 pt-4">
-                  <a href={PROFILE.github} target="_blank" rel="noreferrer"
+                  <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub"
                     className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-100/60 hover:text-[#00F5FF]">
                     <FontAwesomeIcon icon={faGithub} className="h-4 w-4" />
                   </a>
-                  <a href={PROFILE.linkedin} target="_blank" rel="noreferrer"
+                  <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"
                     className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-cyan-100/60 hover:text-[#00F5FF]">
                     <FontAwesomeIcon icon={faLinkedin} className="h-4 w-4" />
                   </a>

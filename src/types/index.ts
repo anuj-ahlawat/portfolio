@@ -42,6 +42,13 @@ export interface Experience {
 
 export type ProjectCategory = "Cybersecurity" | "AI/ML" | "Full Stack" | "Cloud" | "SIEM" | "DevSecOps";
 
+export interface ProjectArchitecture {
+  overview: string;
+  designDecisions: string[];
+  securityControls: string[];
+  tradeOffs: string[];
+}
+
 export interface Project {
   title: string;
   date: string;
@@ -54,6 +61,7 @@ export interface Project {
   live: string;
   github: string;
   categories: ProjectCategory[];
+  architecture?: ProjectArchitecture;
 }
 
 export interface Certification {
@@ -99,6 +107,7 @@ export interface SkillCardProps {
 export interface ProjectCardProps {
   project: Project;
   index: number;
+  onInspectArchitecture?: (project: Project) => void;
 }
 
 export interface CounterProps {

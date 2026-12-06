@@ -11,7 +11,6 @@ import {
   faChevronDown,
   faCloud,
   faCode,
-  faCodeBranch,
   faDownload,
   faEnvelope,
   faGraduationCap,
@@ -40,19 +39,11 @@ const FLOATING_BADGES = [
   },
   {
     icon: faCloud,
-    label: "Cloud Security",
+    label: "Cloud",
     color: "text-[#8B5CF6] border-[#8B5CF6]/40 bg-[#8B5CF6]/10",
     position: "absolute -right-4 top-8 sm:-right-10",
     delay: 0.5,
     dir: 1,
-  },
-  {
-    icon: faCodeBranch,
-    label: "DevSecOps",
-    color: "text-amber-400 border-amber-400/40 bg-amber-400/10",
-    position: "absolute -top-5 left-1/2 -translate-x-1/2",
-    delay: 0.75,
-    dir: -1,
   },
   {
     icon: faRobot,
@@ -83,10 +74,12 @@ export function Hero() {
       id="home"
       className="relative isolate min-h-screen [overflow:clip] animated-gradient scanlines"
     >
-      <div className="absolute inset-0 cyber-grid" />
-      <MatrixRain />
-      <Particles count={40} />
-      <div className="scanbar" />
+      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+        <div className="absolute inset-0 cyber-grid opacity-70" />
+        <MatrixRain />
+        <Particles count={28} />
+        <div className="scanbar opacity-60" />
+      </div>
       <div className="pointer-events-none absolute top-0 left-0 h-[28rem] w-[28rem] rounded-full bg-[#8B5CF6]/18 blur-[120px] -translate-x-1/3 -translate-y-1/4" />
       <div className="pointer-events-none absolute bottom-0 right-0 h-[28rem] w-[28rem] rounded-full bg-[#00F5FF]/12 blur-[120px] translate-x-1/3 translate-y-1/4" />
       <div className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[18rem] w-[18rem] rounded-full bg-[#EC4899]/8 blur-[100px]" />
@@ -143,7 +136,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.8 }}
-              className="mt-5 max-w-[500px] text-base text-cyan-100/65 leading-relaxed border-l-2 border-[#00F5FF]/30 pl-4"
+              className="mt-5 max-w-[520px] text-base text-cyan-100/80 leading-relaxed border-l-2 border-[#00F5FF]/40 pl-4"
             >
               {PROFILE.tagline}
             </motion.p>
@@ -175,7 +168,7 @@ export function Hero() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 1.2 }}
-              className="mt-8 flex flex-wrap items-center gap-5 font-mono text-sm text-cyan-100/45"
+              className="mt-8 flex flex-wrap items-center gap-4 sm:gap-5 font-mono text-sm text-cyan-100/65"
             >
               <a href={PROFILE.github} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 hover:text-[#00F5FF] transition-colors group">
                 <FontAwesomeIcon icon={faGithub} className="group-hover:scale-110 transition-transform" /> GitHub
@@ -228,7 +221,7 @@ export function Hero() {
                 className="absolute -inset-5 rounded-full border border-dashed border-[#00F5FF]/15"
               />
               <div className="relative z-10 h-72 w-72 overflow-hidden rounded-full border-[5px] border-[#0B0F19] shadow-[0_0_80px_rgba(0,245,255,0.3)]">
-                <Image src="/avatar.jpg" alt="Anuj Ahlawat — Cybersecurity & Full Stack Developer" fill className="object-cover object-center" priority />
+                <Image src="/avatar.jpg" alt="Anuj Ahlawat — Cybersecurity & Full Stack Developer" fill sizes="288px" className="object-cover object-center" priority />
               </div>
               {FLOATING_BADGES.map((b) => (
                 <motion.div
